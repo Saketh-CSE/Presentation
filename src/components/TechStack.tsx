@@ -74,14 +74,14 @@ function Logo({ kind }: { kind: string }) {
 }
 
 const stack = [
-  { kind: 'Python', name: 'Python' },
-  { kind: 'OpenCV', name: 'OpenCV' },
-  { kind: 'YOLOv8', name: 'YOLOv8' },
-  { kind: 'MediaPipe', name: 'MediaPipe' },
-  { kind: 'XGBoost', name: 'XGBoost' },
-  { kind: 'NumPy', name: 'NumPy' },
-  { kind: 'Ultralytics', name: 'Ultralytics' },
-  { kind: 'VS Code', name: 'VS Code' },
+  { kind: 'Python', name: 'Python', bubble: 'Core programming language' },
+  { kind: 'OpenCV', name: 'OpenCV', bubble: 'Image & video processing' },
+  { kind: 'YOLOv8', name: 'YOLOv8', bubble: 'Real-time object detection' },
+  { kind: 'MediaPipe', name: 'MediaPipe', bubble: '468 facial landmark tracking' },
+  { kind: 'XGBoost', name: 'XGBoost', bubble: 'Student behaviour classification' },
+  { kind: 'NumPy', name: 'NumPy', bubble: 'Fast numerical computation' },
+  { kind: 'Ultralytics', name: 'Ultralytics', bubble: 'YOLO training framework' },
+  { kind: 'VS Code', name: 'VS Code', bubble: 'Development environment' },
 ];
 
 export default function TechStack() {
@@ -105,8 +105,14 @@ export default function TechStack() {
             viewport={{ once: true, margin: '-40px' }}
             transition={{ duration: 0.5, delay: i * 0.06, ease: [0.22, 1, 0.36, 1] }}
             whileHover={{ y: -6 }}
-            className="glass group flex flex-col items-center gap-3 px-4 py-7 transition-shadow duration-500 hover:shadow-glow"
+            className="glass group relative flex flex-col items-center gap-3 overflow-visible px-4 py-7 transition-shadow duration-500 hover:shadow-glow"
           >
+            {/* Floating Neon Bubble */}
+            <div className="absolute -top-16 left-1/2 z-50 -translate-x-1/2 pointer-events-none whitespace-nowrap rounded-full border border-cyan-400/40 bg-slate-900/90 px-4 py-2 text-xs text-cyan-300 backdrop-blur-xl shadow-[0_0_20px_rgba(34,211,238,.45)] opacity-0 group-hover:opacity-100 translate-y-3 group-hover:-translate-y-2 scale-75 group-hover:scale-100 transition-all duration-300">
+              {t.bubble}
+              <div className="absolute left-1/2 top-full h-3 w-3 -translate-x-1/2 rotate-45 border-r border-b border-cyan-400/40 bg-slate-900/90" />
+            </div>
+
             <div className="transition-transform duration-500 group-hover:scale-110 group-hover:rotate-6">
               <Logo kind={t.kind} />
             </div>
